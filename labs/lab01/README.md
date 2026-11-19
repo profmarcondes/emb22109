@@ -290,7 +290,16 @@ set_bootargs=setenv bootargs console=${console} root=/dev/${bootpartition} rw ro
 uenvcmd=run set_mmc1; run set_bootargs;run loadimage;run loadfdt;printenv bootargs;bootz ${loadaddr} - ${fdtaddr}
 ```
 Estas linhas ensinam o bootloader U-Boot como carregar a imagem do kernel do
-Linux e o Device Tree, antes de inicializar o kernel. 
+Linux e o Device Tree, antes de inicializar o kernel. Este arquivo é um arquivo legado que funciona na versão do U-Boot original carregado na placa da Beaglebone. 
+
+Caso queira realizar o boot carregando o U-Boot gerado pela Buildroot, crie na partição de boot do cartão SD uma pasta chamada ```extlinux``` e dentro desta pasta, crie o arquivo ```extlinux.conf``` com o seguinte conteúdo:
+
+```
+LABEL Linux BeagleBone
+    KERNEL /zImage
+    FDT /am335x-boneblack.dtb
+    APPEND console=ttyS0,115200n8 root=/dev/mmcblk0p2 rw rootfstype=ext4 rootwait
+``` 
 <!--Ele usa um mecanismo U-Boot padrão chamado distro boot command, consulte https://source.denx.de/u-boot/u-boot/-/raw/master/doc/README. distro para mais detalhes.-->
 
 Desmonte as duas partições do cartão SD e ejete o cartão SD.
@@ -299,7 +308,9 @@ Desmonte as duas partições do cartão SD e ejete o cartão SD.
 
 Insira o cartão SD no BeagleBone Black. Abra a porta serial em um terminal, antes de energizar a placa com o cabo USB.
 
-Ao energizar a placa, você deve ver o seu sistema inicializando. Certifique-se de que o U-Boot SPL e a versão do U-Boot e as datas de construção correspondem à data atual. Faça a mesma verificação para o kernel do Linux.
+Ao energizar a placa, você deve ver o seu sistema inicializando. Por padrão o processo de boot da Beaglebone irá carregar o U-Boot que está armazenado na memória interna da placa. Caso queira forçar a carga do bootloader a partir do cartão SD externo, energize a placa segurando o botão S2, localizado próximo a entrada do cartão SD.
+
+Certifique-se de que o U-Boot SPL e a versão do U-Boot e as datas de construção correspondem à data atual. Faça a mesma verificação para o kernel do Linux.
 
 Faça login como root no BeagleBone Black e explore o sistema. Execute ```ps``` para
 ver quais processos estão em execução e observe o que o Buildroot gerou em /bin,
@@ -314,8 +325,7 @@ saveenv
 ```
 
 Isso é necessário porque o U-Boot carregado do cartão SD ainda
-carrega o ambiente U-Boot do eMMC. Peça esclarecimentos adicionais ao seu
-instrutor, se necessário.
+carrega o ambiente U-Boot do eMMC. Peça esclarecimentos adicionais ao professor, se necessário.
 
 ## Explore o log de construção do sistema
 
