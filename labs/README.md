@@ -12,5 +12,5 @@
 [Lab 04](./lab04/README.md)
  - Aspectos avançados na criação de pacotes no Buildroot
 
-<!--
-LAB05 -> apt install libncursesw5, libpython2.7 -->
+[Lab 05](./lab05/README.md)
+ - Desenvolvimento de aplicações
